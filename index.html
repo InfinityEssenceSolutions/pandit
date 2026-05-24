@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Shiva Shanthi | Divine Astrology & Vedic Wisdom</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+  <!-- Swiper JS CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #1a0f0a 0%, #2d1a0e 50%, #1a0f0a 100%);
+      color: #ffecd6;
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .indian-font {
+      font-family: 'Playfair Display', serif;
+    }
+
+    /* Indian Mandala Background */
+    .mandala-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -2;
+      background: radial-gradient(ellipse at 20% 30%, #2d1a0e, #1a0f0a);
+    }
+
+    .mandala-pattern {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200' opacity='0.05'%3E%3Cpath fill='none' stroke='%23ff9933' stroke-width='1.5' d='M100 10 L115 40 L145 45 L125 70 L130 100 L100 115 L70 100 L75 70 L55 45 L85 40 Z M100 30 L108 50 L128 52 L114 68 L117 85 L100 94 L83 85 L86 68 L72 52 L92 50 Z'/%3E%3Ccircle cx='100' cy='100' r='45' stroke='%23ff9933' fill='none'/%3E%3Ccircle cx='100' cy='100' r='20' stroke='%23ff9933' fill='none'/%3E%3C/svg%3E");
+      background-repeat: repeat;
+      background-size: 100px;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    /* Saffron Accents */
+    .saffron-glow {
+      background: radial-gradient(circle at 20% 40%, rgba(255, 153, 51, 0.15), transparent 70%);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 10px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #2d1a0e;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(135deg, #ff9933, #cc6600);
+      border-radius: 10px;
+    }
+
+    /* Container */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Traditional Indian Card */
+    .indian-card {
+      background: linear-gradient(135deg, rgba(255, 215, 150, 0.08), rgba(255, 153, 51, 0.05));
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 153, 51, 0.2);
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .indian-card:hover {
+      transform: translateY(-10px);
+      border-color: rgba(255, 153, 51, 0.6);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.3), 0 0 20px rgba(255, 153, 51, 0.2);
+    }
+
+    /* Traditional Button */
+    .indian-btn {
+      background: linear-gradient(135deg, #ff9933, #cc6600);
+      border: none;
+      transition: all 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+    .indian-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 20px rgba(255, 153, 51, 0.6);
+    }
+
+    /* Image Hover with Traditional Frame */
+    .img-traditional {
+      transition: all 0.5s ease;
+      border: 3px solid rgba(255, 153, 51, 0.3);
+      width: 100%;
+      height: 280px;
+      object-fit: cover;
+    }
+    .img-traditional:hover {
+      transform: scale(1.05);
+      border-color: #ff9933;
+      filter: brightness(1.1);
+    }
+
+    /* Navigation */
+    .nav-link {
+      position: relative;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: -5px;
+      left: 0;
+      background: linear-gradient(90deg, #ff9933, #ffcc66);
+      transition: width 0.3s;
+    }
+    .nav-link:hover::after {
+      width: 100%;
+    }
+
+    /* Swiper Custom */
+    .swiper-pagination-bullet {
+      background: #ff9933;
+    }
+    .swiper-pagination-bullet-active {
+      background: #ffcc66 !important;
+    }
+
+    /* Diya Animation */
+    @keyframes diyaFlicker {
+      0%, 100% { opacity: 1; text-shadow: 0 0 5px #ff9933; }
+      50% { opacity: 0.8; text-shadow: 0 0 15px #ff6600; }
+    }
+    .diya {
+      animation: diyaFlicker 2s infinite;
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        padding: 0 16px;
+      }
+      .img-traditional {
+        height: 220px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Traditional Background -->
+  <div class="mandala-bg"></div>
+  <div class="mandala-pattern"></div>
+
+  <!-- Navigation -->
+  <nav style="position: sticky; top: 0; z-index: 1000; background: rgba(26, 15, 10, 0.95); backdrop-filter: blur(12px); border-bottom: 2px solid rgba(255, 153, 51, 0.3);">
+    <div class="container" style="display: flex; align-items: center; justify-content: space-between; padding: 16px 20px;">
+      <div style="display: flex; align-items: center; gap: 12px;">
+        <i class="fas fa-om diya" style="font-size: 28px; color: #ff9933;"></i>
+        <span style="font-size: 26px; font-weight: 800; font-family: 'Playfair Display', serif; background: linear-gradient(135deg, #ff9933, #ffcc66); -webkit-background-clip: text; background-clip: text; color: transparent;">Shiva<span style="color: #ff6600;">Shanthi</span></span>
+      </div>
+
+      <div style="display: none; gap: 32px;" class="desktop-nav">
+        <a href="#home" class="nav-link" style="text-decoration: none; color: #ffecd6;">Home</a>
+        <a href="#solutions" class="nav-link" style="text-decoration: none; color: #ffecd6;">Solutions</a>
+        <a href="#about" class="nav-link" style="text-decoration: none; color: #ffecd6;">About</a>
+        <a href="#pooja" class="nav-link" style="text-decoration: none; color: #ffecd6;">Poojas</a>
+        <a href="#testimonials" class="nav-link" style="text-decoration: none; color: #ffecd6;">Testimonials</a>
+        <a href="#contact" class="nav-link" style="text-decoration: none; color: #ffecd6;">Connect</a>
+      </div>
+
+      <a href="#contact" style="display: none; background: linear-gradient(135deg, #ff9933, #cc6600); color: white; padding: 10px 24px; border-radius: 50px; text-decoration: none; font-weight: 600;" class="desktop-consult">Consult Now</a>
+
+      <button id="mobileMenuBtn" style="display: block; background: none; border: none; color: #ff9933; font-size: 24px; cursor: pointer;" class="mobile-btn">☰</button>
+    </div>
+
+    <div id="mobileMenu" style="display: none; flex-direction: column; background: rgba(26,15,10,0.95); backdrop-filter: blur(12px); padding: 20px; gap: 15px; text-align: center;">
+      <a href="#home" style="color: #ffecd6; text-decoration: none; padding: 10px;">Home</a>
+      <a href="#solutions" style="color: #ffecd6; text-decoration: none; padding: 10px;">Solutions</a>
+      <a href="#about" style="color: #ffecd6; text-decoration: none; padding: 10px;">About</a>
+      <a href="#pooja" style="color: #ffecd6; text-decoration: none; padding: 10px;">Poojas</a>
+      <a href="#testimonials" style="color: #ffecd6; text-decoration: none; padding: 10px;">Testimonials</a>
+      <a href="#contact" style="color: white; background: linear-gradient(135deg, #ff9933, #cc6600); padding: 12px; border-radius: 50px; text-decoration: none;">Consult Now</a>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="home" style="position: relative; min-height: 90vh; display: flex; align-items: center; overflow: hidden;">
+    <video autoplay muted loop playsinline style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; opacity: 0.3;">
+      <source src="https://cdn.pixabay.com/video/2020/12/02/54817-487564971_large.mp4" type="video/mp4">
+    </video>
+
+    <div class="container saffron-glow" style="position: relative; z-index: 2; padding: 80px 20px;">
+      <div style="text-align: center;">
+        <div style="display: inline-flex; gap: 8px; background: rgba(255, 153, 51, 0.15); backdrop-filter: blur(8px); padding: 8px 20px; border-radius: 50px; margin-bottom: 24px; border: 1px solid rgba(255, 153, 51, 0.3);">
+          <i class="fas fa-om diya" style="color: #ff9933;"></i>
+          <span style="color: #ffcc66;">Vedic Wisdom · 27+ Years Heritage</span>
+        </div>
+        <h1 style="font-size: 56px; font-weight: 800; line-height: 1.2; margin-bottom: 24px;">
+          <span style="background: linear-gradient(135deg, #ff9933, #ffcc66); -webkit-background-clip: text; background-clip: text; color: transparent;">Astrology</span><br>
+          Has Every Solution
+        </h1>
+        <p style="font-size: 18px; max-width: 600px; margin: 0 auto 32px; color: #ffd9b5;">Tell your problem — We will rectify with divine Astrology, ancient Vedic rituals & personalized remedies.</p>
+        <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
+          <a href="#contact" class="indian-btn" style="padding: 14px 32px; border-radius: 50px; color: white; text-decoration: none; font-weight: 600; display: inline-flex; align-items: center; gap: 10px;"><i class="fab fa-whatsapp"></i> WhatsApp Consultation</a>
+          <a href="#solutions" style="border: 2px solid #ff9933; color: #ff9933; padding: 14px 32px; border-radius: 50px; text-decoration: none; font-weight: 600; transition: all 0.3s;">Explore Remedies</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Solutions Section -->
+  <section id="solutions" style="padding: 80px 0;">
+    <div class="container">
+      <div style="text-align: center; margin-bottom: 60px;">
+        <span style="background: rgba(255, 153, 51, 0.15); padding: 8px 20px; border-radius: 50px; color: #ffcc66; display: inline-block; margin-bottom: 16px;"><i class="fas fa-gem"></i> Divine Remedies</span>
+        <h2 style="font-size: 42px;">Solutions for <span style="color: #ff9933;">Every Problem</span></h2>
+        <div style="width: 80px; height: 3px; background: linear-gradient(90deg, #ff9933, #ffcc66); margin: 20px auto;"></div>
+        <p style="color: #ffd9b5;">Ancient Vedic wisdom combined with powerful spiritual remedies</p>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px;">
+        <div class="indian-card" style="padding: 32px; border-radius: 20px; text-align: center;">
+          <i class="fas fa-heart" style="font-size: 48px; color: #ff6633; margin-bottom: 16px;"></i>
+          <h3 style="margin-bottom: 12px;">Get Your Love Back</h3>
+          <p style="color: #ffd9b5;">Powerful reconciliation rituals & mantras</p>
+        </div>
+        <div class="indian-card" style="padding: 32px; border-radius: 20px; text-align: center;">
+          <i class="fas fa-hands-praying" style="font-size: 48px; color: #ff9933; margin-bottom: 16px;"></i>
+          <h3 style="margin-bottom: 12px;">Spiritual Healing</h3>
+          <p style="color: #ffd9b5;">Remove karmic blocks & cleanse chakras</p>
+        </div>
+        <div class="indian-card" style="padding: 32px; border-radius: 20px; text-align: center;">
+          <i class="fas fa-moon" style="font-size: 48px; color: #ffcc66; margin-bottom: 16px;"></i>
+          <h3 style="margin-bottom: 12px;">Black Magic Removal</h3>
+          <p style="color: #ffd9b5;">Protection from negative energies & evil eye</p>
+        </div>
+        <div class="indian-card" style="padding: 32px; border-radius: 20px; text-align: center;">
+          <i class="fas fa-chart-line" style="font-size: 48px; color: #33cc99; margin-bottom: 16px;"></i>
+          <h3 style="margin-bottom: 12px;">Business Success</h3>
+          <p style="color: #ffd9b5;">Attract wealth & prosperity through Vedic rituals</p>
+        </div>
+        <div class="indian-card" style="padding: 32px; border-radius: 20px; text-align: center;">
+          <i class="fas fa-balance-scale" style="font-size: 48px; color: #ffcc66; margin-bottom: 16px;"></i>
+          <h3 style="margin-bottom: 12px;">Legal Solutions</h3>
+          <p style="color: #ffd9b5;">Court case remedies & divine guidance</p>
+        </div>
+        <div class="indian-card" style="padding: 32px; border-radius: 20px; text-align: center;">
+          <i class="fas fa-baby-carriage" style="font-size: 48px; color: #ff9999; margin-bottom: 16px;"></i>
+          <h3 style="margin-bottom: 12px;">Blessings for Children</h3>
+          <p style="color: #ffd9b5;">Divine fertility blessings & Vedic ceremonies</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" style="padding: 80px 0;">
+    <div class="container">
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center;">
+        <div>
+          <h2 style="font-size: 42px; margin-bottom: 20px;">About <span style="color: #ff9933;">Us</span></h2>
+          <div style="width: 80px; height: 3px; background: linear-gradient(90deg, #ff9933, #ffcc66); margin-bottom: 24px;"></div>
+          <p style="color: #ffd9b5; line-height: 1.8; margin-bottom: 20px;">Rooted in ancient Vedic traditions spanning over 27 years, we blend cosmic wisdom with deep spiritual understanding to guide you through life's challenges.</p>
+          <p style="color: #ffd9b5; line-height: 1.8; margin-bottom: 24px;">Our birth chart analysis reveals your karmic blueprint, helping you unlock your true potential and navigate relationships, career, and spiritual growth.</p>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+            <div><i class="fas fa-check-circle" style="color: #33cc99;"></i> 27+ Years Experience</div>
+            <div><i class="fas fa-check-circle" style="color: #33cc99;"></i> 15k+ Happy Clients</div>
+            <div><i class="fas fa-check-circle" style="color: #33cc99;"></i> Certified Vedic Astrologers</div>
+            <div><i class="fas fa-check-circle" style="color: #33cc99;"></i> Confidential Sessions</div>
+          </div>
+        </div>
+        <div>
+          <div style="border-radius: 20px; overflow: hidden; box-shadow: 0 20px 40px rgba(0,0,0,0.3);">
+            <img src="https://images.pexels.com/photos/3822571/pexels-photo-3822571.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Indian Astrology" style="width: 100%; height: auto; display: block;" class="img-traditional">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sacred Poojas & Rituals Section - ENHANCED with 8 Beautiful Deity Images -->
+  <section id="pooja" style="padding: 80px 0;">
+    <div class="container">
+      <div style="text-align: center; margin-bottom: 60px;">
+        <i class="fas fa-om diya" style="font-size: 48px; color: #ff9933; margin-bottom: 16px; display: block;"></i>
+        <h2 style="font-size: 42px;">Sacred <span style="color: #ff9933;">Poojas & Rituals</span></h2>
+        <div style="width: 80px; height: 3px; background: linear-gradient(90deg, #ff9933, #ffcc66); margin: 20px auto;"></div>
+        <p style="color: #ffd9b5;">Powerful Vedic ceremonies for divine blessings, protection & spiritual growth</p>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 35px;">
+
+        <!-- 1. Lord Ganesha Pooja -->
+        <div class="indian-card" style="border-radius: 20px; overflow: hidden;">
+          <img src="https://cdn.pixabay.com/photo/2020/10/20/06/03/ganesha-5669510_1280.jpg" alt="Lord Ganesha - Remover of Obstacles" class="img-traditional" onerror="this.src='https://via.placeholder.com/400x280/ff9933/ffffff?text=Lord+Ganesha'">
+          <div style="padding: 24px; text-align: center;">
+            <div style="display: inline-block; background: rgba(255,153,51,0.2); padding: 4px 12px; border-radius: 50px; font-size: 12px; margin-bottom: 12px;">Ganapati Pooja</div>
+            <h3 style="margin-bottom: 8px;">Lord Ganesha Pooja</h3>
+            <p style="color: #ffd9b5; margin-bottom: 16px; font-size: 14px;">Remover of obstacles, wisdom & new beginnings</p>
+            <button class="indian-btn" style="padding: 10px 30px; border-radius: 50px; color: white; border: none; cursor: pointer;">Book Now →</button>
+          </div>
+        </div>
+
+        <!-- 2. Lord Shiva Abhishekam -->
+        <div class="indian-card" style="border-radius: 20px; overflow: hidden;">
+          <img src="https://cdn.pixabay.com/photo/2016/02/01/22/41/shiva-1173689_1280.jpg" alt="Lord Shiva - The Destroyer of Evil" class="img-traditional" onerror="this.src='https://via.placeholder.com/400x280/ff9933/ffffff?text=Lord+Shiva'">
+          <div style="padding: 24px; text-align: center;">
+            <div style="display: inline-block; background: rgba(255,153,51,0.2); padding: 4px 12px; border-radius: 50px; font-size: 12px; margin-bottom: 12px;">Rudra Abhishekam</div>
+            <h3 style="margin-bottom: 8px;">Lord Shiva Abhishekam</h3>
+            <p style="color: #ffd9b5; margin-bottom: 16px; font-size: 14px;">Inner peace, spiritual liberation & protection</p>
+            <button class="indian-btn" style="padding: 10px 30px; border-radius: 50px; color: white; border: none; cursor: pointer;">Book Now →</button>
+          </div>
+        </div>
+
+        <!-- 3. Goddess Durga Saptashati -->
+        <div class="indian-card" style="border-radius: 20px; overflow: hidden;">
+          <img src="https://cdn.pixabay.com/photo/2024/02/25/15/31/durga-8596202_1280.jpg" alt="Goddess Durga - The Divine Mother" class="img-traditional" onerror="this.src='https://via.placeholder.com/400x280/ff9933/ffffff?text=Goddess+Durga'">
+          <div style="padding: 24px; text-align: center;">
+            <div style="display: inline-block; background: rgba(255,153,51,0.2); padding: 4px 12px; border-radius: 50px; font-size: 12px; margin-bottom: 12px;">Durga Saptashati</div>
+            <h3 style="margin-bottom: 8px;">Goddess Durga Pooja</h3>
+            <p style="color: #ffd9b5; margin-bottom: 16px; font-size: 14px;">Protection from negativity, victory & strength</p>
+            <button class="indian-btn" style="padding: 10px 30px; border-radius: 50px; color: white; border: none; cursor: pointer;">Book Now →</button>
+          </div>
+        </div>
+
+        <!-- 4. Lord Hanuman Chalisa -->
+        <div class="indian-card" style="border-radius: 20px; overflow: hidden;">
+          <img src="https://cdn.pixabay.com/photo/2021/07/16/20/13/hanuman-6471568_1280.jpg" alt="Lord Hanuman - The Devotee of Lord Rama" class="img-traditional" onerror="this.src='https://via.placeholder.com/400x280/ff9933/ffffff?text=Lord+Hanuman'">
+          <div style="padding: 24px; text-align: center;">
+            <div style="display: inline-block; background: rgba(255,153,51,0.2); padding: 4px 12px; border-radius: 50px; font-size: 12px; margin-bottom: 12px;">Hanuman Chalisa</div>
+            <h3 style="margin-bottom: 8px;">Lord Hanuman Pooja</h3>
+            <p style="color: #ffd9b5; margin-bottom: 16px; font-size: 14px;">Strength, courage & obstacle removal</p>
+            <button class="indian-btn" style="padding: 10px 30px; border-radius: 50px; color: white; border: none; cursor: pointer;">Book Now →</button>
+          </div>
+        </div>
+
+        <!-- 5. Goddess Lakshmi Kuber Pooja -->
+        <div class="indian-card" style="border-radius: 20px; overflow: hidden;">
+          <img src="https://cdn.pixabay.com/photo/2018/10/11/09/54/goddess-3740489_1280.jpg" alt="Goddess Lakshmi - Goddess of Wealth" class="img-traditional" onerror="this.src='https://via.placeholder.com/400x280/ff9933/ffffff?text=Goddess+Lakshmi'">
+          <div style="padding: 24px; text-align: center;">
+            <div style="display: inline-block; background: rgba(255,153,51,0.2); padding: 4px 12px; border-radius: 50px; font-size: 12px; margin-bottom: 12px;">Lakshmi Kuber Pooja</div>
+            <h3 style="margin-bottom: 8px;">Goddess Lakshmi Pooja</h3>
+            <p style="color: #ffd9b5; margin-bottom: 16px; font-size: 14px;">Wealth, prosperity & abundance blessings</p>
+            <button class="indian-btn" style="padding: 10px 30px; border-radius: 50px; color: white; border: none; cursor: pointer;">Book Now →</button>
+          </div>
+        </div>
+
+        <!-- 6. Lord Vishnu Sahasranamam -->
+        <div class="indian-card" style="border-radius: 20px; overflow: hidden;">
+          <img src="https://cdn.pixabay.com/photo/2015/11/09/16/21/lord-vishnu-1036341_1280.jpg" alt="Lord Vishnu - The Preserver" class="img-traditional" onerror="this.src='https://via.placeholder.com/400x280/ff9933/ffffff?text=Lord+Vishnu'">
+          <div style="padding: 24px; text-align: center;">
+            <div style="display: inline-block; background: rgba(255,153,51,0.2); padding: 4px 12px; border-radius: 50px; font-size: 12px; margin-bottom: 12px;">Vishnu Sahasranamam</div>
+            <h3 style="margin-bottom: 8px;">Lord Vishnu Pooja</h3>
+            <p style="color: #ffd9b5; margin-bottom: 16px; font-size: 14px;">Peace, harmony & divine protection</p>
+            <button class="indian-btn" style="padding: 10px 30px; border-radius: 50px; color: white; border: none; cursor: pointer;">Book Now →</button>
+          </div>
+        </div>
+
+        <!-- 7. Saraswati Pooja (Knowledge) -->
+        <div class="indian-card" style="border-radius: 20px; overflow: hidden;">
+          <img src="https://cdn.pixabay.com/photo/2016/03/23/04/01/goddess-saraswati-1274046_1280.jpg" alt="Goddess Saraswati - Goddess of Knowledge" class="img-traditional" onerror="this.src='https://via.placeholder.com/400x280/ff9933/ffffff?text=Goddess+Saraswati'">
+          <div style="padding: 24px; text-align: center;">
+            <div style="display: inline-block; background: rgba(255,153,51,0.2); padding: 4px 12px; border-radius: 50px; font-size: 12px; margin-bottom: 12px;">Vidya Pooja</div>
+            <h3 style="margin-bottom: 8px;">Goddess Saraswati Pooja</h3>
+            <p style="color: #ffd9b5; margin-bottom: 16px; font-size: 14px;">Knowledge, wisdom & academic success</p>
+            <button class="indian-btn" style="padding: 10px 30px; border-radius: 50px; color: white; border: none; cursor: pointer;">Book Now →</button>
+          </div>
+        </div>
+
+        <!-- 8. Navagraha Pooja (Planetary) -->
+        <div class="indian-card" style="border-radius: 20px; overflow: hidden;">
+          <img src="https://cdn.pixabay.com/photo/2017/10/23/07/30/navagraha-2880725_1280.jpg" alt="Navagraha - Nine Planets" class="img-traditional" onerror="this.src='https://via.placeholder.com/400x280/ff9933/ffffff?text=Navagraha'">
+          <div style="padding: 24px; text-align: center;">
+            <div style="display: inline-block; background: rgba(255,153,51,0.2); padding: 4px 12px; border-radius: 50px; font-size: 12px; margin-bottom: 12px;">Graha Shanti</div>
+            <h3 style="margin-bottom: 8px;">Navagraha Pooja</h3>
+            <p style="color: #ffd9b5; margin-bottom: 16px; font-size: 14px;">Planetary peace & dosha removal</p>
+            <button class="indian-btn" style="padding: 10px 30px; border-radius: 50px; color: white; border: none; cursor: pointer;">Book Now →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials Section -->
+  <section id="testimonials" style="padding: 80px 0;">
+    <div class="container">
+      <div style="text-align: center; margin-bottom: 60px;">
+        <h2 style="font-size: 42px;">What Our <span style="color: #ff9933;">Devotees Say</span></h2>
+        <div style="width: 80px; height: 3px; background: linear-gradient(90deg, #ff9933, #ffcc66); margin: 20px auto;"></div>
+      </div>
+
+      <div class="swiper testimonialSwiper" style="overflow: hidden; padding: 20px 0 50px;">
+        <div class="swiper-wrapper">
+          <div class="swiper-slide">
+            <div class="indian-card" style="padding: 32px; border-radius: 20px;">
+              <i class="fas fa-quote-left" style="font-size: 36px; color: #ff9933; opacity: 0.5; margin-bottom: 16px;"></i>
+              <p style="color: #ffd9b5; line-height: 1.6; margin-bottom: 24px;">"The accuracy of my birth chart reading was incredible. The remedies suggested brought positive changes in my career."</p>
+              <div style="display: flex; align-items: center; gap: 12px;">
+                <img src="https://randomuser.me/api/portraits/men/52.jpg" alt="Client" style="width: 50px; height: 50px; border-radius: 50%; object-fit: cover;">
+                <div><h4 style="font-weight: 700;">Rajesh Kumar</h4><p style="color: #ffd9b5; font-size: 14px;">Businessman, Delhi</p></div>
+              </div>
+            </div>
+          </div>
+          <div class="swiper-slide">
+            <div class="indian-card" style="padding: 32px; border-radius: 20px;">
+              <i class="fas fa-quote-left" style="font-size: 36px; color: #ff9933; opacity: 0.5; margin-bottom: 16px;"></i>
+              <p style="color: #ffd9b5; line-height: 1.6; margin-bottom: 24px;">"The relationship compatibility analysis transformed my marriage. We now understand each other better than ever before."</p>
+              <div style="display: flex; align-items: center; gap: 12px;">
+                <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Client" style="width: 50px; height: 50px; border-radius: 50%; object-fit: cover;">
+                <div><h4 style="font-weight: 700;">Meera Sharma</h4><p style="color: #ffd9b5; font-size: 14px;">Teacher, Mumbai</p></div>
+              </div>
+            </div>
+          </div>
+          <div class="swiper-slide">
+            <div class="indian-card" style="padding: 32px; border-radius: 20px;">
+              <i class="fas fa-quote-left" style="font-size: 36px; color: #ff9933; opacity: 0.5; margin-bottom: 16px;"></i>
+              <p style="color: #ffd9b5; line-height: 1.6; margin-bottom: 24px;">"The black magic removal ritual cleared years of misfortune. I feel protected and at peace now. Highly recommended!"</p>
+              <div style="display: flex; align-items: center; gap: 12px;">
+                <img src="https://randomuser.me/api/portraits/men/65.jpg" alt="Client" style="width: 50px; height: 50px; border-radius: 50%; object-fit: cover;">
+                <div><h4 style="font-weight: 700;">Arjun Singh</h4><p style="color: #ffd9b5; font-size: 14px;">Business Owner, Jaipur</p></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="swiper-pagination"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" style="padding: 80px 0;">
+    <div class="container">
+      <div class="indian-card" style="padding: 60px 40px; border-radius: 30px; text-align: center;">
+        <i class="fas fa-om diya" style="font-size: 48px; color: #ff9933; margin-bottom: 20px;"></i>
+        <h2 style="font-size: 42px; margin-bottom: 16px;">Begin Your <span style="color: #ff9933;">Spiritual Journey</span></h2>
+        <p style="color: #ffd9b5; margin-bottom: 40px; font-size: 18px;">Schedule a confidential consultation with our Vedic experts</p>
+        <div style="display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;">
+          <a href="https://wa.me/919876543210" style="background: #25D366; color: white; padding: 14px 32px; border-radius: 50px; text-decoration: none; font-weight: 600; display: inline-flex; align-items: center; gap: 10px;"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+          <a href="mailto:connect@shivashanthi.com" style="background: linear-gradient(135deg, #ff9933, #cc6600); color: white; padding: 14px 32px; border-radius: 50px; text-decoration: none; font-weight: 600; display: inline-flex; align-items: center; gap: 10px;"><i class="fas fa-envelope"></i> Email</a>
+          <a href="tel:+919876543210" style="background: rgba(255,255,255,0.1); color: white; padding: 14px 32px; border-radius: 50px; text-decoration: none; font-weight: 600; display: inline-flex; align-items: center; gap: 10px;"><i class="fas fa-phone-alt"></i> Call</a>
+        </div>
+        <p style="margin-top: 40px; font-size: 14px; color: #ffd9b5;"><i class="fas fa-lock"></i> 100% Private & Confidential · Vedic Astrologers</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer style="background: rgba(0,0,0,0.6); padding: 40px 0; text-align: center; border-top: 2px solid rgba(255, 153, 51, 0.3);">
+    <div class="container">
+      <div style="display: flex; justify-content: center; gap: 12px; margin-bottom: 20px;">
+        <i class="fas fa-om diya" style="color: #ff9933; font-size: 20px;"></i>
+        <i class="fas fa-peace" style="color: #ffcc66; font-size: 20px;"></i>
+        <i class="fas fa-star-and-crescent" style="color: #ff9933; font-size: 20px;"></i>
+      </div>
+      <p style="color: #ffd9b5;">© 2025 ShivaShanthi — Ancient Vedic Astrology & Spiritual Healing</p>
+      <p style="color: #ffd9b5; margin-top: 10px;">Rooted in Indian Jyotish Parampara · Serving Since 1998</p>
+      <div style="display: flex; justify-content: center; gap: 24px; margin: 20px 0;">
+        <i class="fab fa-facebook" style="cursor: pointer; transition: color 0.3s; color: #ff9933;"></i>
+        <i class="fab fa-instagram" style="cursor: pointer; transition: color 0.3s; color: #ff9933;"></i>
+        <i class="fab fa-youtube" style="cursor: pointer; transition: color 0.3s; color: #ff9933;"></i>
+      </div>
+      <p style="font-size: 12px; color: #ffd9b5;">📍 Based in Varanasi, India · Worldwide Online Consultations</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script>
+    // Mobile menu
+    const mobileBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    if(mobileBtn) {
+      mobileBtn.addEventListener('click', () => {
+        mobileMenu.style.display = mobileMenu.style.display === 'none' ? 'flex' : 'none';
+      });
+    }
+
+    // Responsive
+    function handleResize() {
+      const desktopNav = document.querySelector('.desktop-nav');
+      const desktopConsult = document.querySelector('.desktop-consult');
+      if(window.innerWidth >= 768) {
+        if(desktopNav) desktopNav.style.display = 'flex';
+        if(desktopConsult) desktopConsult.style.display = 'block';
+        if(mobileBtn) mobileBtn.style.display = 'none';
+        if(mobileMenu) mobileMenu.style.display = 'none';
+      } else {
+        if(desktopNav) desktopNav.style.display = 'none';
+        if(desktopConsult) desktopConsult.style.display = 'none';
+        if(mobileBtn) mobileBtn.style.display = 'block';
+      }
+    }
+    window.addEventListener('resize', handleResize);
+    handleResize();
+
+    // Swiper
+    new Swiper('.testimonialSwiper', {
+      loop: true,
+      autoplay: { delay: 4000, disableOnInteraction: false },
+      pagination: { el: '.swiper-pagination', clickable: true },
+      slidesPerView: 1,
+      spaceBetween: 30,
+      breakpoints: { 768: { slidesPerView: 2 }, 1024: { slidesPerView: 3 } }
+    });
+
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        const href = this.getAttribute('href');
+        if(href === "#") return;
+        const target = document.querySelector(href);
+        if(target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth' });
+          if(mobileMenu) mobileMenu.style.display = 'none';
+        }
+      });
+    });
+  </script>
+</body>
+</html>
